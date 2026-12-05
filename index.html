@@ -47,148 +47,162 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Matte black, sleek and smooth: same system as accesslifestyle.io (Manrope, hairline frame,
+     metallic edges), with polished lime green in place of champagne gold. */
   :root {
-    --bg: #050605;
-    --panel: #0d100d;
-    --line: #1c241c;
-    --text: #f2f5f2;
-    --muted: #a3ada3;
-    --green: #7dff3a;
-    --green-deep: #4fd411;
+    color-scheme: dark;
+    --bg: #09090a;
+    --panel: #121214;
+    --panel2: #18181b;
+    --ink: #f1f3ec;
+    --soft: #cfd4c6;
+    --mute: #959b8c;
+    --hair: rgba(168, 240, 110, .16);
+    --lime: #a6ec5f;
+    /* metallic lime: deep edge, bright highlight in the middle, like the gold */
+    --chrome: linear-gradient(120deg, #3d7413 0%, #93e04f 28%, #efffd9 48%, #a8ec62 64%, #3a6e12 100%);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    background-image: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(125,255,58,.10), transparent 70%);
+    background:
+      radial-gradient(ellipse 70% 42% at 50% 0%, rgba(166,236,95,.08), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 Manrope, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh; overflow-x: clip;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-
-  header { padding: 20px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-  .brand img { width: 44px; height: auto; }
-  .brand span { font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: .06em; font-size: 15px; }
-  .brand b { color: var(--green); font-weight: 900; }
-
-  .hero { text-align: center; padding: 28px 0 8px; }
-  .eyebrow {
-    font-family: Archivo, sans-serif; font-weight: 700; text-transform: uppercase;
-    color: var(--green); letter-spacing: .08em; font-size: clamp(13px, 2.4vw, 16px);
+  /* thin lime frame around the page */
+  body::before {
+    content: ""; position: fixed; inset: 14px; z-index: 60; pointer-events: none;
+    border: 1px solid var(--hair); border-radius: 26px;
   }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 max(4vw, 28px); }
+
+  /* metallic lime text with a slow glare that sweeps across */
+  .chrome {
+    background: var(--chrome); background-size: 220% 100%; background-position: 0% 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: glare 7s ease-in-out infinite;
+  }
+  @keyframes glare { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+
+  /* section label: small caps with metallic lines on both sides */
+  .label {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--lime);
+  }
+  .label::before, .label::after { content: ""; width: 28px; height: 1px; background: var(--chrome); flex: none; }
+
+  header.wrap { padding-top: 34px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 46px; height: auto; mix-blend-mode: screen; }
+  .brand span { font-weight: 600; letter-spacing: .22em; font-size: 12px; }
+  .nav-cta {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 9px 18px; border-radius: 999px;
+    border: 1px solid var(--hair); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: .04em; transition: border-color .2s, background .2s;
+  }
+  .nav-cta:hover { background: var(--panel2); border-color: rgba(168,240,110,.42); }
+
+  .hero { text-align: center; padding: 56px 0 8px; }
   h1 {
-    font-family: Archivo, sans-serif; font-weight: 900; text-transform: uppercase;
-    font-size: clamp(34px, 7.5vw, 64px); line-height: 1.02; margin: 10px 0 18px;
-    letter-spacing: -.01em;
+    font-weight: 200; font-size: clamp(40px, 8.4vw, 76px); line-height: 1.04;
+    letter-spacing: -.02em; margin: 18px 0 22px;
   }
   h1 .ln { display: block; }
-  @media (max-width: 420px) { h1 { font-size: 30px; } }
-  h1 em { font-style: normal; color: var(--green); text-shadow: 0 0 28px rgba(125,255,58,.35); }
-  .proof {
-    font-size: clamp(13px, 1.6vw, 15px); font-weight: 600; max-width: 540px; margin: 0 auto;
-  }
-  .proof strong { color: var(--green); }
+  h1 em { font-style: normal; font-weight: 300; }
+  @media (max-width: 420px) { h1 { font-size: 38px; } }
+  .proof { font-size: clamp(14px, 1.7vw, 15.5px); color: var(--mute); max-width: 520px; margin: 0 auto; }
+  .proof strong { color: var(--ink); font-weight: 600; }
 
+  /* video sits in a metallic hairline */
   .video {
-    margin: 28px auto 0; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--line); background: #000;
-    box-shadow: 0 0 0 1px rgba(125,255,58,.15), 0 20px 60px rgba(0,0,0,.6), 0 0 80px rgba(125,255,58,.08);
-    aspect-ratio: 16 / 9; position: relative;
+    margin: 40px auto 0; border-radius: 22px; overflow: hidden; position: relative; aspect-ratio: 16 / 9;
+    border: 1px solid transparent;
+    background: linear-gradient(#000, #000) padding-box, var(--chrome) border-box;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.9), 0 0 90px -30px rgba(166,236,95,.35);
   }
   .video video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
   .unmute {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-    font: 800 15px/1 Archivo, sans-serif; text-transform: uppercase; letter-spacing: .05em;
-    color: #041000; background: var(--green); border: 0; border-radius: 999px; padding: 11px 18px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 0 4px rgba(125,255,58,.2);
-    animation: pulse 1.8s ease-in-out infinite;
+    display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+    font: 600 14px/1 Manrope, sans-serif; letter-spacing: .06em;
+    color: #0c1405; background: var(--chrome); background-size: 220% 100%; border: 0; border-radius: 999px; padding: 13px 22px;
+    box-shadow: 0 10px 30px -8px rgba(166,236,95,.6);
+    animation: glare 7s ease-in-out infinite, pulse 2.4s ease-in-out infinite;
+    white-space: nowrap;
   }
   .unmute[hidden] { display: none; }
-  @keyframes pulse { 50% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 0 9px rgba(125,255,58,.12); } }
-  .video .soon {
-    position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
-    color: var(--muted); font-size: 15px; padding: 16px;
-  }
+  @keyframes pulse { 50% { box-shadow: 0 10px 30px -8px rgba(166,236,95,.6), 0 0 0 8px rgba(166,236,95,.10); } }
 
-  .pitch { max-width: 680px; margin: 36px auto 0; font-size: 18px; color: #dfe5df; }
-  .pitch p + p { margin-top: 14px; }
-  .pitch strong { color: var(--text); }
-  .pitch .hl { color: var(--green); font-weight: 700; }
+  .pitch { max-width: 640px; margin: 52px auto 0; font-size: 18px; font-weight: 300; color: var(--soft); text-align: center; }
+  .pitch p + p { margin-top: 16px; }
+  .pitch .hl { font-weight: 600; }
 
-  .cta { text-align: center; margin: 34px 0 10px; }
+  .cta { text-align: center; margin: 40px 0 10px; }
   .btn {
-    display: inline-block; text-decoration: none; text-transform: uppercase;
-    font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: .04em; font-size: 19px;
-    color: #041000; background: var(--green); padding: 18px 40px; border-radius: 12px;
-    box-shadow: 0 0 0 4px rgba(125,255,58,.18), 0 10px 30px rgba(125,255,58,.25);
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 16px 46px;
+    border-radius: 999px; text-decoration: none; font: 600 16px/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    color: #0c1405; background: var(--chrome); background-size: 220% 100%;
+    box-shadow: 0 14px 36px -12px rgba(166,236,95,.6);
+    animation: glare 7s ease-in-out infinite;
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  .btn:hover { transform: translateY(-2px); background: #93ff5c; box-shadow: 0 0 0 6px rgba(125,255,58,.22), 0 14px 40px rgba(125,255,58,.35); }
-  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-  .cta small { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 18px 44px -12px rgba(166,236,95,.8); }
+  .btn:focus-visible, .nav-cta:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+  .cta small { display: block; margin-top: 14px; color: var(--mute); font-size: 13px; letter-spacing: .04em; }
 
-  .clients { max-width: 820px; margin: 12px auto 0; }
-  .clients-track {
-    display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-    gap: 18px clamp(20px, 4vw, 32px);
+  .clients-label { margin-top: 64px; }
+  /* partner logos glide sideways in an endless loop on every screen size */
+  .clients {
+    max-width: 860px; margin: 22px auto 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
-  .clients img.dup { display: none; }   /* copies used only by the phone slideshow */
-  .clients-label {
-    text-align: center; margin-top: 32px; color: var(--muted);
-    font: 400 11px/1.2 Inter, sans-serif; text-transform: uppercase; letter-spacing: .12em;
-  }
-  .clients img {
-    height: clamp(56px, 15vw, 96px); width: auto; flex: 0 0 auto;
-    opacity: .45; filter: grayscale(1) brightness(1.25);
-  }
-  /* Color-on-hover only for mouse users, and only after the page has loaded,
-     so no logo ever flashes in color while the page is opening or after a tap on a phone. */
+  .clients-track { display: flex; align-items: center; width: max-content; will-change: transform; }
+  .clients img { height: clamp(56px, 15vw, 96px); width: auto; flex: 0 0 auto; margin-right: clamp(44px, 6vw, 64px); opacity: .45; filter: grayscale(1) brightness(1.25); }
   @media (hover: hover) {
     .loaded .clients img { transition: opacity .2s ease, filter .2s ease; }
     .loaded .clients img:hover { opacity: .9; filter: none; }
   }
   .clients img.original { border-radius: 8px; }
-  .clients img.wide { height: clamp(30px, 8vw, 52px); }   /* long, wide logos: shorter so the width matches the others */
-  .clients img.lift { filter: grayscale(1) brightness(2.1); }   /* dark logos: brighter so the watermark matches the others */
+  .clients img.wide { height: clamp(30px, 8vw, 52px); }
 
-  .pillars {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    max-width: 680px; margin: 48px auto 0;
-  }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 700px; margin: 64px auto 0; }
   .pillar {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 18px 16px; text-align: center;
+    position: relative; border-radius: 18px; padding: 24px 18px; text-align: center;
+    background: linear-gradient(180deg, rgba(24,24,27,.85), rgba(14,14,16,.92));
+    border: 1px solid var(--hair);
   }
-  .pillar b { display: block; font-family: Archivo, sans-serif; font-weight: 900; color: var(--green); letter-spacing: .08em; font-size: 14px; }
-  .pillar span { font-size: 14px; color: var(--muted); }
+  .pillar::before {   /* metallic line across the top edge */
+    content: ""; position: absolute; top: -1px; left: 22%; right: 22%; height: 1px; background: var(--chrome);
+  }
+  .pillar b { display: block; font-weight: 600; letter-spacing: .3em; font-size: 12px; margin-bottom: 6px; padding-left: .3em; }
+  .pillar span { font-size: 14px; color: var(--mute); }
 
-  footer { text-align: center; padding: 56px 0 40px; color: var(--muted); font-size: 13px; }
-  footer img { width: 180px; height: auto; display: block; margin: 0 auto 16px; opacity: .95; }
+  footer.wrap { text-align: center; padding-top: 72px; padding-bottom: 48px; color: var(--mute); font-size: 12px; letter-spacing: .08em; }
+  footer img { width: 170px; height: auto; display: block; margin: 0 auto 18px; mix-blend-mode: screen; }
 
   @media (max-width: 560px) {
+    body::before { inset: 8px; border-radius: 20px; }
+    .wrap { padding: 0 24px; }
+    header.wrap { padding-top: 26px; }
+    .brand span { display: none; }
+    .label { font-size: 10px; letter-spacing: .2em; gap: 10px; white-space: nowrap; }
+    .label::before, .label::after { width: 18px; }
+    .hero { padding-top: 40px; }
     .pillars { grid-template-columns: 1fr; }
-    .btn { width: 100%; padding: 18px 20px; }
+    .btn { width: 100%; padding: 16px 20px; }
     .pitch { font-size: 17px; }
-    /* phones: logos glide sideways in an endless loop */
-    .clients {
-      overflow: hidden; margin-left: -16px; margin-right: -16px;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-              mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    }
-    .clients-track {
-      flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: max-content;
-      will-change: transform;
-    }
-    .clients img { margin-right: 44px; }
-    .clients img.dup { display: block; }
+    .clients { margin-left: -24px; margin-right: -24px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .chrome, .btn, .unmute { animation: none; }
     .btn { transition: none; }
     .clients { overflow-x: auto; }
     .clients img.dup { display: none; }
@@ -196,17 +210,18 @@
 </style>
 </head>
 <body>
-  <header class="wrap">
+  <header class="wrap nav">
     <a class="brand" href="/">
       <img src="assets/logo-mark.jpg" alt="">
-      <span>ACCESS <b>AI SOLUTIONS</b></span>
+      <span>ACCESS <b class="chrome">AI SOLUTIONS</b></span>
     </a>
+    <a class="nav-cta" href="https://cal.com/accessaisolutions/1-hour-meeting" target="_blank" rel="noopener">Book a call</a>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Business owners &amp; coaches…</p>
-      <h1><span class="ln"><em>More clients.</em></span> <span class="ln">More revenue.</span> <span class="ln">Less of your time.</span></h1>
+      <p class="label">Business owners &amp; coaches</p>
+      <h1><span class="ln"><em class="chrome">More clients.</em></span> <span class="ln">More revenue.</span> <span class="ln">Less of your time.</span></h1>
       <p class="proof">I've been personally mentored <strong>1-on-1</strong> by people who currently manage over <strong>$1 million a month</strong> in ad spend and have collectively managed <strong>$15M+</strong> in ads.</p>
 
       <div class="video">
@@ -222,7 +237,7 @@
 
     <section class="pitch">
       <p>From the first idea to the final cut, I handle your ads end to end: the strategy, the editing, the execution and the day-to-day management.</p>
-      <p>Agencies throw more people at the problem. I build <span class="hl">AI-powered systems</span> that capture what's working, then implement proven winning solutions and apply the successful framework again and again, so your growth is built on a process, not on luck.</p>
+      <p>Agencies throw more people at the problem. I build <span class="hl chrome">AI-powered systems</span> that capture what's working, then implement proven winning solutions and apply the successful framework again and again, so your growth is built on a process, not on luck.</p>
     </section>
 
     <div class="cta">
@@ -230,21 +245,21 @@
       <small>1-hour call · pick a time that works for you</small>
     </div>
 
-    <p class="clients-label">Trusted by phenomenal partners</p>
+    <p class="label clients-label">Trusted by phenomenal partners</p>
     <section class="clients" aria-label="Client partners">
      <div class="clients-track" id="clients-track">
       <img src="assets/clients/unk-on-the-grill.png" alt="Unk on the Grill">
       <img class="original" src="assets/clients/unlicensed-barber-therapy.jpg" alt="Unlicensed Barber Therapy">
       <img class="wide" src="assets/clients/the-a-team.png" alt="The A-Team Real Estate Group">
       <img src="assets/clients/chef-cordell.png" alt="Eating Well with Chef Cordell">
-      <img class="lift" src="assets/clients/access-lifestyle.png" alt="Access Lifestyle">
+      <img src="assets/clients/access-lifestyle.png?v=2" alt="Access Lifestyle">
      </div>
     </section>
 
     <section class="pillars" aria-label="Our values">
-      <div class="pillar"><b>HONEST</b><span>All data, no luck</span></div>
-      <div class="pillar"><b>EFFECTIVE</b><span>Ads built to convert</span></div>
-      <div class="pillar"><b>RESULTS</b><span>Repeatable, AI-powered systems</span></div>
+      <div class="pillar"><b class="chrome">HONEST</b><span>All data, no luck</span></div>
+      <div class="pillar"><b class="chrome">EFFECTIVE</b><span>Ads built to convert</span></div>
+      <div class="pillar"><b class="chrome">RESULTS</b><span>Repeatable, AI-powered systems</span></div>
     </section>
   </main>
 
@@ -255,9 +270,9 @@
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   window.addEventListener('load', function () { document.documentElement.classList.add('loaded'); });
-  // Phone logo slideshow: moves nonstop, frame by frame. When one full set of logos has passed,
+  // Logo slideshow: moves nonstop, frame by frame. When one full set of logos has passed,
   // it shifts back by exactly one set, which looks identical, so the motion never stops or restarts.
-  // Copies of the logos fill the strip; they are hidden on desktop.
+  // Copies of the logos fill the strip.
   (function () {
     var t = document.getElementById('clients-track');
     var originals = Array.prototype.slice.call(t.children), n = originals.length;
@@ -265,10 +280,10 @@
       var c = img.cloneNode(true); c.classList.add('dup'); c.alt = ''; c.setAttribute('aria-hidden', 'true');
       t.appendChild(c);
     });
-    var phone = matchMedia('(max-width: 560px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
     var speed = 32, pos = 0, last = null;   // pixels per second
     function frame(ts) {
-      if (phone.matches && !still.matches) {
+      if (!still.matches) {
         var setW = t.children[n].offsetLeft - t.children[0].offsetLeft;   // width of one full set
         if (last !== null && setW > 0) {
           pos += Math.min(ts - last, 100) / 1000 * speed;
