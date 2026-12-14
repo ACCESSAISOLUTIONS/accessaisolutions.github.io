@@ -321,10 +321,43 @@
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) d = 'tablet';
     else if (/Mobi|iPhone|iPod|Android/i.test(ua)) d = 'phone';
     var s = null; try { s = new URLSearchParams(location.search).get('utm_source'); } catch (e) {}
-    var body = JSON.stringify({ p: location.pathname, r: document.referrer || '', d: d, s: s });
-    try {
-      fetch('https://aas-stats.accessaisolutions.workers.dev/hit', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
-    } catch (e) {}
+    var API = 'https://aas-stats.accessaisolutions.workers.dev';
+    function send(path, data) {
+      try { fetch(API + path, { method: 'POST', body: JSON.stringify(data), keepalive: true, mode: 'no-cors' }); } catch (e) {}
+    }
+    send('/hit', { p: location.pathname, r: document.referrer || '', d: d, s: s });
+
+    // Book a call clicks (which button: the top-of-page one or the main one)
+    document.querySelectorAll('a[href*="cal.com/accessaisolutions"]').forEach(function (a) {
+      a.addEventListener('click', function () { send('/e', { t: 'cta', l: a.classList.contains('nav-cta') ? 'header' : 'main', d: d }); });
+    });
+
+    // Video: how long it was watched, and how far it got. "Engaged" means the sound was on,
+    // i.e. the visitor chose to watch rather than only seeing the muted autoplay.
+    var v = document.getElementById('vsl');
+    if (!v) return;
+    var sid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 16);
+    var w = 0, ws = 0, m = 0, me = 0, last = null, started = false, done = false, sentAt = 0, dirty = false;
+    function report() {
+      if (!started || !dirty) return; dirty = false; sentAt = w;
+      send('/e', { t: 'video', sid: sid, d: d, w: Math.round(w), ws: Math.round(ws), m: Math.round(m), me: Math.round(me),
+                   dur: Math.round(v.duration || 0), e: ws > 0 ? 1 : 0, c: done ? 1 : 0 });
+    }
+    v.addEventListener('timeupdate', function () {
+      var t = v.currentTime;
+      if (last !== null && !v.paused && t > last && t - last < 2) {
+        var step = t - last; w += step; if (!v.muted && v.volume > 0) { ws += step; if (t > me) me = t; }
+        if (t > m) m = t; started = true; dirty = true;
+      }
+      last = t;
+      if (w - sentAt >= 10) report();
+    });
+    v.addEventListener('seeking', function () { last = null; });
+    v.addEventListener('volumechange', function () { last = v.currentTime; });
+    v.addEventListener('pause', report);
+    v.addEventListener('ended', function () { if (!v.muted) { done = true; me = v.duration || me; } dirty = true; report(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') report(); });
+    addEventListener('pagehide', report);
   })();
 </script>
 </body>
