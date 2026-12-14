@@ -186,6 +186,7 @@
   .pillar span { font-size: 14px; color: var(--mute); }
 
   footer.wrap { text-align: center; padding-top: 72px; padding-bottom: 48px; color: var(--mute); font-size: 12px; letter-spacing: .08em; }
+  footer .privacy { margin-top: 8px; font-size: 11px; letter-spacing: .04em; opacity: .75; }
   footer img { width: 170px; height: auto; display: block; margin: 0 auto 18px; mix-blend-mode: screen; }
 
   @media (max-width: 560px) {
@@ -266,6 +267,7 @@
   <footer class="wrap">
     <img src="assets/logo-lockup.jpg" alt="Access AI Solutions — Honest / Effective / Results">
     <p>© <span id="y">2026</span> Access AI Solutions</p>
+    <p class="privacy">We count visits anonymously: no cookies, no tracking across sites, nothing sold or shared.</p>
   </footer>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -303,6 +305,26 @@
     b.addEventListener('click', soundOn);
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
     var p = v.play(); if (p && p.catch) p.catch(function () {});
+  })();
+  // Private visit counter (our own, on Cloudflare): no cookies, no IP addresses stored.
+  // Add ?notrack=1 to the address once to stop counting your own visits on that browser (?track=1 undoes it).
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('aasNoTrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('aasNoTrack');
+      if (localStorage.getItem('aasNoTrack')) return;
+    } catch (e) {}
+    if (!/^(www\.)?accessaisolutions\.io$/.test(location.hostname)) return;
+    var ua = navigator.userAgent, d = 'computer';
+    if (/iPad|Tablet|Kindle|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) d = 'tablet';
+    else if (/Mobi|iPhone|iPod|Android/i.test(ua)) d = 'phone';
+    var s = null; try { s = new URLSearchParams(location.search).get('utm_source'); } catch (e) {}
+    var body = JSON.stringify({ p: location.pathname, r: document.referrer || '', d: d, s: s });
+    try {
+      fetch('https://aas-stats.accessaisolutions.workers.dev/hit', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
   })();
 </script>
 </body>
